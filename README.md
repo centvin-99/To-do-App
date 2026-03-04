@@ -6,7 +6,7 @@ A clean and functional to-do application built with HTML, CSS, and JavaScript. T
 
 ## Live Demo
 
-[View Live Site](https://centvin-99.github.io/interactive-todo-app)
+[View Live Site](https://centvin-99.github.io/To-do-App/)
 
 ---
 
@@ -60,3 +60,4 @@ style.css
 ## Author
 
 **Vincent** - [@Centvin-99](https://github.com/Centvin-99)
+
