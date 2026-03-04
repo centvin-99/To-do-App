@@ -1,0 +1,57 @@
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App | Vincent</title>
+
+  <!-- Google Fonts: Poppins for consistent typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- App title -->
+  <h1>To-Do App</h1>
+
+  <!-- ============================================================
+       MAIN WRAPPER
+       Contains the input form and the task list
+  ============================================================ -->
+  <div class="wrapper">
+
+    <!-- INPUT FORM
+         type="button" on the Add button prevents accidental form
+         submission — the click is handled entirely by JavaScript -->
+    <form>
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="Add a task..."
+        autocomplete="off"
+      >
+      <button id="add-button" type="button">Add</button>
+    </form>
+
+    <!-- TASK LIST
+         Starts empty. Tasks are injected here dynamically by JavaScript.
+         Each task becomes an <li> with a checkbox, label, and delete button. -->
+    <ul id="todo-list"></ul>
+
+    <!-- EMPTY STATE MESSAGE
+         Shown when there are no tasks in the list (toggled by JS) -->
+    <p class="empty-message" id="empty-message">No tasks yet. Add one above!</p>
+
+  </div>
+
+  <!-- Main JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
+

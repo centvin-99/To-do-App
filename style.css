@@ -1,0 +1,304 @@
+/* ============================================================
+   style.css — Vincent's To-Do App Stylesheet
+   Sections (in order):
+   1. Reset & Base
+   2. Body & Layout
+   3. Title
+   4. Wrapper
+   5. Input Form
+   6. Task List & Task Items
+   7. Custom Checkbox
+   8. Task Text & Completed State
+   9. Delete Button
+   10. Empty State Message
+   11. Media Queries (Mobile Responsive)
+============================================================ */
+
+
+/* ============================================================
+   1. RESET & BASE
+   Strips default browser spacing and sets global font
+============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;       /* Padding won't push elements outside their width */
+  font-family: 'Poppins', sans-serif;
+}
+
+ul {
+  list-style: none;             /* Remove default bullet points from the task list */
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  width: 100%;
+}
+
+
+/* ============================================================
+   2. BODY & LAYOUT
+   Full-height gradient background with centered content
+============================================================ */
+body {
+  background: linear-gradient(135deg, #100dd8, #CC003A);
+  color: floralwhite;
+  min-height: 100vh;            /* Fills the full screen height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* Centers everything horizontally */
+  padding: 40px 20px;
+}
+
+
+/* ============================================================
+   3. TITLE
+============================================================ */
+h1 {
+  font-size: 2rem;
+  color: white;
+  margin-bottom: 8px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+
+/* ============================================================
+   4. WRAPPER
+   Contains the form and task list.
+   max-width keeps it readable on wide screens.
+============================================================ */
+.wrapper {
+  width: 100%;
+  max-width: 550px;
+  margin-top: 30px;
+}
+
+
+/* ============================================================
+   5. INPUT FORM
+   Row layout with text input on the left, Add button on the right
+============================================================ */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Text input field */
+#todo-input {
+  flex: 1;                      /* Takes up all remaining space beside the button */
+  padding: 12px 15px;
+  border: 2px solid rgb(60, 60, 250);
+  border-radius: 8px;
+  background-color: black;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+/* Placeholder text style */
+#todo-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Highlight border when the input is focused (clicked into) */
+#todo-input:focus {
+  border-color: rgb(0, 0, 255);
+  box-shadow: 0 0 8px rgba(7, 24, 177, 0.4);
+}
+
+/* "Add" button */
+#add-button {
+  padding: 12px 20px;
+  background-color: rgb(31, 16, 239);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(21, 6, 230, 0.5);
+  transition: 0.3s ease;
+}
+
+/* Button turns red on hover for a visual pop */
+#add-button:hover {
+  background-color: #CC003A;
+  transform: scale(1.05);
+}
+
+
+/* ============================================================
+   6. TASK LIST & TASK ITEMS
+   Each task is an <li> with a checkbox, text, and delete button
+============================================================ */
+
+/* The list itself stacks tasks vertically with spacing */
+#todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual task row */
+.todo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: black;
+  border: 2px solid rgba(19, 8, 174, 0.4);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: 0.3s ease;
+}
+
+/* Red border glow when hovering over a task */
+.todo:hover {
+  border-color: #CC003A;
+  box-shadow: 0 0 10px rgba(204, 0, 58, 0.25);
+}
+
+
+/* ============================================================
+   7. CUSTOM CHECKBOX
+   The real <input type="checkbox"> is hidden.
+   A styled <label> acts as the visual checkbox instead.
+============================================================ */
+
+/* Hide the default browser checkbox */
+.todo input[type="checkbox"] {
+  display: none;
+}
+
+/* The visible square that replaces the default checkbox */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #100dd8;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;               /* Prevents the checkbox from shrinking if text is long */
+  transition: 0.3s ease;
+  background-color: transparent;
+}
+
+/* The checkmark SVG icon inside the checkbox */
+.custom-checkbox svg {
+  opacity: 0;                   /* Hidden by default; shown when the task is checked */
+  transition: 0.3s ease;
+}
+
+/* When the hidden checkbox is checked, fill the custom checkbox with blue */
+.todo input[type="checkbox"]:checked + .custom-checkbox {
+  background-color: #100dd8;
+}
+
+/* Show the checkmark SVG when the task is checked */
+.todo input[type="checkbox"]:checked + .custom-checkbox svg {
+  opacity: 1;
+}
+
+
+/* ============================================================
+   8. TASK TEXT & COMPLETED STATE
+   Clicking the text or checkbox marks the task as done
+============================================================ */
+
+/* The task label text */
+.todo-text {
+  flex: 1;                      /* Stretches to fill space between checkbox and delete button */
+  font-size: 1rem;
+  color: floralwhite;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Strike-through and faded text when the task is completed */
+.todo input[type="checkbox"]:checked ~ .todo-text {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* ============================================================
+   9. DELETE BUTTON
+   Trash icon on the right of each task — turns red on hover
+============================================================ */
+.delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  flex-shrink: 0;               /* Prevents the button from shrinking */
+  transition: 0.3s ease;
+}
+
+/* Trash icon: faint white by default */
+.delete-button svg {
+  fill: rgba(255, 255, 255, 0.4);
+  transition: 0.3s ease;
+}
+
+/* Red background tint on hover */
+.delete-button:hover {
+  background-color: rgba(220, 38, 38, 0.15);
+}
+
+/* Icon turns bright red on hover */
+.delete-button:hover svg {
+  fill: #E1063A;
+}
+
+
+/* ============================================================
+   10. EMPTY STATE MESSAGE
+   Shown when the task list is empty; hidden when tasks exist.
+   Visibility is toggled by JavaScript.
+============================================================ */
+.empty-message {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+
+/* ============================================================
+   11. MEDIA QUERIES — Mobile Responsive (max-width: 768px)
+============================================================ */
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  /* Stack the input and button vertically on mobile */
+  form {
+    flex-direction: column;
+  }
+
+  /* Make the Add button full-width when stacked */
+  #add-button {
+    width: 100%;
+  }
+
+  .todo-text {
+    font-size: 0.9rem;
+  }
+
+}
